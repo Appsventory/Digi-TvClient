@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  surface_view (default Android media player surface) sengaja dipakai, BUKAN
+  texture_view. TextureView butuh compositing lewat GPU untuk menampilkan hasil
+  decode hardware, dan di banyak TV box murah (termasuk chip "bigfish" kayak
+  TT01) jalur ini SERING GAGAL: status player "ready"/loading hilang, tapi
+  frame video tidak pernah nongol -> layar hitam padahal audio/pipeline jalan.
+  SurfaceView pakai hardware overlay plane langsung, jauh lebih kompatibel di
+  chip TV box low-end.
+
+  Efek "poster tidak hitam sebelum frame pertama" TETAP dapat tanpa TextureView:
+  SurfaceView secara default digambar DI BELAKANG semua View/Compose biasa
+  dalam window yang sama (kecuali di-set zOrderOnTop). Jadi poster (Box biasa
+  di Compose, bukan native surface) otomatis menutupi SurfaceView sampai kita
+  fade alpha-nya ke 0 saat onRenderedFirstFrame() terpanggil.
+
+  show_buffering="never": indikator loading dibuat sendiri di Compose (dot
+  spinner ringan) supaya tidak dobel sama spinner bawaan PlayerView.
+-->
+<androidx.media3.ui.PlayerView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/player_view"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent"
+    app:surface_type="surface_view"
+    app:use_controller="false"
+    app:resize_mode="zoom"
+    app:show_buffering="never" />

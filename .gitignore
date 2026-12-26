@@ -1,0 +1,36 @@
+# Local Android SDK path and machine-specific configuration
+local.properties
+
+# Gradle and Kotlin caches
+.gradle/
+.kotlin/
+**/build/
+app/release/
+
+# Packaged builds and profiling output
+*.apk
+*.aab
+*.ap_
+*.dm
+captures/
+
+# Native build output
+.externalNativeBuild/
+.cxx/
+
+# Android Studio and IntelliJ project state
+.idea/
+*.iml
+.run/
+
+# Local signing credentials
+*.jks
+*.keystore
+keystore.properties
+signing.properties
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
